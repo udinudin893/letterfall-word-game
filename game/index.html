@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterfall — harvest words from a falling pile</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div class="brand">LETTER<span>FALL</span></div>
+    <div class="hud">
+      <div class="hud-item"><label>SCORE</label><b id="hud-score">0</b></div>
+      <div class="hud-item"><label>LEVEL</label><b id="hud-level">1</b></div>
+      <div class="hud-item"><label>COMBO</label><b id="hud-combo">×1</b></div>
+      <div class="hud-item"><label>WORDS</label><b id="hud-words">0</b></div>
+      <div class="hud-item"><label>BEST</label><b id="hud-best">0</b></div>
+    </div>
+  </header>
+
+  <main id="middle">
+    <aside id="left-panel" class="panel">
+      <h2>How to play</h2>
+      <p><b>Letters rain down</b> into the pile. Click tiles — or type — to spell a word, then press <b>Enter</b> or <b>Submit</b>.</p>
+      <p>A real word <b>clears its tiles</b> and the pile above tumbles down. Longer words score more; words in a row build your <b>combo</b>.</p>
+      <p><span class="gold-dot">◆</span> Gold letters are worth <b>double</b>.</p>
+      <p>If any column fills to the top, the pile <b>buries you</b>. Game over.</p>
+      <div class="keys">
+        <div><kbd>Click</kbd> / <kbd>Type</kbd> pick letters</div>
+        <div><kbd>Enter</kbd> submit word</div>
+        <div><kbd>Backspace</kbd> undo letter</div>
+        <div><kbd>Esc</kbd> clear word</div>
+      </div>
+      <h3>Words found</h3>
+      <ol id="found-list"></ol>
+    </aside>
+
+    <section id="board-wrap">
+      <div id="danger-line"><span>▲ DANGER LINE — do not let the pile touch it ▲</span></div>
+      <div id="board" role="grid" aria-label="Letter pile"></div>
+      <div id="board-message">Letters are falling — spell your first word!</div>
+    </section>
+
+    <aside id="right-panel" class="panel">
+      <h2>Next letters</h2>
+      <div id="next-letters"></div>
+      <h2>Level progress</h2>
+      <div id="level-bar"><div id="level-fill"></div></div>
+      <p id="level-note">5 words to level 2 — letters fall faster.</p>
+      <h2>Contract · +50</h2>
+      <p id="contract-text" class="contract">—</p>
+      <h2>Longest word</h2>
+      <p id="longest-word" class="big-word">—</p>
+      <h2>The twist</h2>
+      <p>The <b>pile is the rack</b> — and it never stops growing.</p>
+    </aside>
+  </main>
+
+  <footer id="traybar">
+    <div id="word-tray" aria-label="Current word"></div>
+    <button id="btn-submit" type="button">SUBMIT ⏎</button>
+    <button id="btn-clear" type="button">CLEAR</button>
+    <button id="btn-start" type="button">START</button>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <h1 id="overlay-title">LETTERFALL</h1>
+      <p id="overlay-sub">Harvest words from a falling pile — before it buries you.</p>
+      <div id="overlay-body"></div>
+      <button id="overlay-btn" type="button">PLAY</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
